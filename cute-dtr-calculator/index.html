@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4f7" />
+  <title>Duty Hours Calculator ♡</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="sparkle">✿</div>
+      <p class="eyebrow">A LITTLE HELPER FOR YOUR DTR</p>
+      <h1>Duty Hours <span>Calculator</span></h1>
+      <p class="subtitle">Clock in, clock out, and let the math happen. ♡</p>
+    </header>
+
+    <section class="calculator card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LET'S GET STARTED</p>
+          <h2>Your shift details</h2>
+        </div>
+        <span class="flower">🌷</span>
+      </div>
+
+      <label class="field-label" for="shift">Shift type</label>
+      <select id="shift">
+        <option value="morning">Morning shift · 8:00 AM – 5:00 PM</option>
+        <option value="night">Night shift · 5:00 PM – 8:00 AM (next day)</option>
+      </select>
+
+      <div class="time-grid">
+        <div class="time-field">
+          <label class="field-label" id="in-label" for="timeIn">AM IN</label>
+          <input id="timeIn" type="time" value="08:00" />
+          <small id="in-hint">Scheduled start: 8:00 AM</small>
+        </div>
+        <div class="time-field">
+          <label class="field-label" id="out-label" for="timeOut">PM OUT</label>
+          <input id="timeOut" type="time" value="17:00" />
+          <small id="out-hint">Scheduled end: 5:00 PM</small>
+        </div>
+      </div>
+
+      <button id="calculate" type="button">Calculate my hours <span>✧</span></button>
+      <p class="note">Early arrival does not add extra credited time. Overtime is not included.</p>
+      <p id="error" class="error" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="results card" aria-live="polite">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR RESULTS</p>
+          <h2>Here's the breakdown</h2>
+        </div>
+        <span class="flower">💗</span>
+      </div>
+      <div class="result-grid">
+        <article class="result-tile primary">
+          <span class="result-icon">⏱</span>
+          <p>Credited duty time</p>
+          <strong id="credited">—</strong>
+          <small>Maximum: <span id="maximum">9h 00m</span></small>
+        </article>
+        <article class="result-tile">
+          <span class="result-icon">🌙</span>
+          <p>Lateness</p>
+          <strong id="late">—</strong>
+          <small id="late-note">Based on scheduled start</small>
+        </article>
+        <article class="result-tile">
+          <span class="result-icon">☁</span>
+          <p>Time between punches</p>
+          <strong id="elapsed">—</strong>
+          <small>Before the credited-time cap</small>
+        </article>
+      </div>
+      <div class="summary" id="summary">Enter your time-in and time-out, then calculate to see your results.</div>
+    </section>
+
+    <footer>Made for simpler DTR calculations · Take it one shift at a time ♡</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
